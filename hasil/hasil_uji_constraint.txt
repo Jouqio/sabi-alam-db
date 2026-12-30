@@ -1,0 +1,31 @@
+--------------
+INSERT INTO transaksi_setoran (id_nasabah, id_petugas) VALUES (99, 1)
+--------------
+
+ERROR 1452 (23000) at line 6: Cannot add or update a child row: a foreign key constraint fails (`db_uas_202512042`.`transaksi_setoran`, CONSTRAINT `fk_transaksi_nasabah` FOREIGN KEY (`id_nasabah`) REFERENCES `nasabah` (`id_nasabah`) ON DELETE RESTRICT ON UPDATE CASCADE)
+--------------
+INSERT INTO detail_setoran VALUES (1, 3, -2.00, 1500)
+--------------
+
+ERROR 3819 (HY000) at line 9: Check constraint 'chk_detail_berat' is violated.
+--------------
+INSERT INTO jenis_sampah (nama_jenis, kategori, harga_per_kg) VALUES ('Baterai','B3',1000)
+--------------
+
+ERROR 3819 (HY000) at line 12: Check constraint 'chk_jenis_kategori' is violated.
+--------------
+INSERT INTO nasabah (nama, no_hp, alamat) VALUES ('Nasabah Ganda','081200000001','Jl. Uji')
+--------------
+
+ERROR 1062 (23000) at line 15: Duplicate entry '081200000001' for key 'nasabah.uq_nasabah_hp'
+--------------
+INSERT INTO nasabah (nama, no_hp, alamat) VALUES (NULL,'081299999999','Jl. Uji')
+--------------
+
+ERROR 1048 (23000) at line 18: Column 'nama' cannot be null
+--------------
+DELETE FROM nasabah WHERE id_nasabah = 1
+--------------
+
+ERROR 1451 (23000) at line 21: Cannot delete or update a parent row: a foreign key constraint fails (`db_uas_202512042`.`transaksi_setoran`, CONSTRAINT `fk_transaksi_nasabah` FOREIGN KEY (`id_nasabah`) REFERENCES `nasabah` (`id_nasabah`) ON DELETE RESTRICT ON UPDATE CASCADE)
+Bye
