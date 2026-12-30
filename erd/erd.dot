@@ -1,0 +1,16 @@
+digraph ERD {
+  graph [rankdir=LR, ranksep=1.4, nodesep=0.7, dpi=160, fontname="DejaVu Sans",
+         label="ERD Bank Sampah (Crow's Foot) - 202512042\ntransaksi_setoran M:N jenis_sampah, dipecah oleh detail_setoran", labelloc=t, fontsize=18];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+  edge [dir=both, fontname="DejaVu Sans", fontsize=11];
+  nasabah [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#cfe3be"><B>nasabah</B></TD></TR><TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id_nasabah</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">nama</TD></TR><TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">no_hp</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">alamat</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">tgl_daftar</TD></TR></TABLE>>];
+  petugas [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#cfe3be"><B>petugas</B></TD></TR><TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id_petugas</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">nama</TD></TR><TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">no_hp</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">shift</TD></TR></TABLE>>];
+  transaksi_setoran [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#cfe3be"><B>transaksi_setoran</B></TD></TR><TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id_transaksi</TD></TR><TR><TD PORT="n" ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">id_nasabah</TD></TR><TR><TD PORT="p" ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">id_petugas</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">tgl_setor</TD></TR></TABLE>>];
+  detail_setoran [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#cfe3be"><B>detail_setoran</B></TD></TR><TR><TD PORT="t" ALIGN="LEFT">PK,FK</TD><TD ALIGN="LEFT">id_transaksi</TD></TR><TR><TD PORT="j" ALIGN="LEFT">PK,FK</TD><TD ALIGN="LEFT">id_jenis</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">berat_kg</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">harga_per_kg</TD></TR></TABLE>>];
+  jenis_sampah [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#cfe3be"><B>jenis_sampah</B></TD></TR><TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id_jenis</TD></TR><TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">nama_jenis</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">kategori</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">harga_per_kg</TD></TR></TABLE>>];
+  nasabah:e -> transaksi_setoran:n:w [arrowtail=teetee, arrowhead=crowodot, label="1 : N\nmelakukan"];
+  petugas:e -> transaksi_setoran:p:w [arrowtail=teetee, arrowhead=crowodot, label="1 : N\nmelayani"];
+  transaksi_setoran:e -> detail_setoran:t:w [arrowtail=teetee, arrowhead=crowtee, label="1 : N\nmemuat"];
+  jenis_sampah:e -> detail_setoran:j:w [arrowtail=teetee, arrowhead=crowodot, label="1 : N\ntercatat di"];
+  {rank=same; nasabah; petugas}
+}
